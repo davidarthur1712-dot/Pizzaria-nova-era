@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130d0c">
+
+<title>Pizzaria Nova Era | Qualidade e Sabor</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --red: #a71920;
+    --dark-red: #731016;
+    --gold: #d6ad62;
+    --black: #130d0c;
+    --card: #201918;
+    --white: #fff;
+    --gray: #b9b0aa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19,13,12,.96);
+    border-bottom: 1px solid #ffffff15;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.logo span {
+    display: block;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    color: #ddd;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background:
+    linear-gradient(90deg, rgba(15,8,7,.96), rgba(15,8,7,.65), rgba(15,8,7,.2)),
+    url("https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.08;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.9;
+    max-width: 490px;
+    margin-bottom: 32px;
+    font-size: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 16px 27px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--gold);
+    color: #1b100b;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title small {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-top: 12px;
+}
+
+.section-title p {
+    color: var(--gray);
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.pizza {
+    background: var(--card);
+    border: 1px solid #ffffff12;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.pizza:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.pizza img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.pizza-info {
+    padding: 22px;
+}
+
+.pizza h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.pizza p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.order {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.order:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.about {
+    background: #1b1312;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 760px;
+    margin: auto;
+}
+
+.about-content p {
+    color: #c9bfba;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.review {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 6px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.stars {
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin: 13px 0;
+}
+
+.review p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.review h3 {
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.location {
+    background: #1b1312;
+    text-align: center;
+}
+
+.location p {
+    color: #ccc;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.contact {
+    text-align: center;
+    background: linear-gradient(135deg, #731016, #a71920);
+}
+
+.contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.contact p {
+    color: #f0dada;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.contact .btn {
+    background: var(--gold);
+    color: #24140d;
+}
+
+footer {
+    padding: 35px 8%;
+    text-align: center;
+    background: #0b0706;
+    border-top: 1px solid #ffffff15;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+}
+
+footer p {
+    color: #888;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    z-index: 200;
+    background: #20c767;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 5px 25px #0008;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 540px;
+        background-position: 60% center;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .contact h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#inicio" class="logo">
+        NOVA ERA
+        <span>PIZZARIA</span>
+    </a>
+
+    <nav>
+        <a href="#inicio">INÍCIO</a>
+        <a href="#cardapio">CARDÁPIO</a>
+        <a href="#sobre">SOBRE</a>
+        <a href="#avaliacoes">AVALIAÇÕES</a>
+        <a href="#contato">CONTATO</a>
+    </nav>
+</header>
+
+<!-- APRESENTAÇÃO -->
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <div class="tag">PIZZARIA NOVA ERA</div>
+
+        <h1>
+            Tradição,<br>
+            qualidade e<br>
+            <span>sabor em cada fatia.</span>
+        </h1>
+
+        <p>
+            Uma experiência gastronômica preparada
+            para quem valoriza qualidade, sabor e
+            excelência no atendimento.
+        </p>
+
+        <a href="#cardapio" class="btn">
+            CONHEÇA NOSSO CARDÁPIO
+        </a>
+    </div>
+</section>
+
+<!-- CARDÁPIO -->
+
+<section id="cardapio">
+
+    <div class="section-title">
+        <small>NOSSAS ESPECIALIDADES</small>
+        <h2>Nosso Cardápio</h2>
+        <p>Sabores selecionados para proporcionar uma experiência especial.</p>
+    </div>
+
+    <div class="menu">
+
+        <div class="pizza">
+            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600" alt="Pizza Calabresa">
+            <div class="pizza-info">
+                <h3>Calabresa</h3>
+                <p>Sabor marcante e uma combinação clássica.</p>
+                <div class="price">R$ 20,00 a R$ 40,00</div>
+                <button class="order" onclick="pedir('Pizza Calabresa')">SOLICITAR PEDIDO</button>
+            </div>
+        </div>
+
+        <div class="pizza">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600" alt="Pizza Marguerita">
+            <div class="pizza-info">
+                <h3>Marguerita</h3>
+                <p>Uma combinação clássica e equilibrada.</p>
+                <div class="price">R$ 20,00 a R$ 40,00</div>
+                <button class="order" onclick="pedir('Pizza Marguerita')">SOLICITAR PEDIDO</button>
+            </div>
+        </div>
+
+        <div class="pizza">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Pizza de Frango">
+            <div class="pizza-info">
+                <h3>Frango</h3>
+                <p>Uma opção saborosa para diferentes ocasiões.</p>
+                <div class="price">R$ 20,00 a R$ 40,00</div>
+                <button class="order" onclick="pedir('Pizza de Frango')">SOLICITAR PEDIDO</button>
+            </div>
+        </div>
+
+        <div class="pizza">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza Mussarela">
+            <div class="pizza-info">
+                <h3>Mussarela</h3>
+                <p>Um clássico que conquista em cada pedaço.</p>
+                <div class="price">R$ 20,00 a R$ 40,00</div>
+                <button class="order" onclick="pedir('Pizza Mussarela')">SOLICITAR PEDIDO</button>
+            </div>
+        </div>
+
+        <div class="pizza">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600" alt="Pizza Portuguesa">
+            <div class="pizza-info">
+                <h3>Portuguesa</h3>
+                <p>Uma combinação especial de ingredientes.</p>
+                <div class="price">R$ 20,00 a R$ 40,00</div>
+                <button class="order" onclick="pedir('Pizza Portuguesa')">SOLICITAR PEDIDO</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SOBRE -->
+
+<section class="about" id="sobre">
+    <div class="about-content">
+        <div class="section-title">
+            <small>NOSSA ESSÊNCIA</small>
+            <h2>Sobre a Nova Era</h2>
+        </div>
+
+        <p>
+            Na Pizzaria Nova Era, acreditamos que uma boa pizza
+            vai além do sabor. Ela representa momentos especiais,
+            encontros e boas experiências.
+            <br><br>
+            Nosso compromisso é oferecer qualidade, variedade
+            e atendimento dedicado, buscando proporcionar
+            satisfação em cada pedido.
+            <br><br>
+            Pizzaria Nova Era: uma nova era de sabor e qualidade.
+        </p>
+    </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+
+<section id="avaliacoes">
+
+    <div class="section-title">
+        <small>OPINIÃO DE QUEM CONHECE</small>
+        <h2>Avaliações dos Clientes</h2>
+        <p>A satisfação dos nossos clientes é nossa prioridade.</p>
+    </div>
+
+    <div class="reviews">
+
+        <div class="review">
+            <h3>Minas SP</h3>
+            <div class="stars">★★★★★</div>
+            <p>"Bom e barato! Tempero ótimo e preço aceitável."</p>
+        </div>
+
+        <div class="review">
+            <h3>Dulcilene Gobbette de Mesquita</h3>
+            <div class="stars">★★★★★</div>
+            <p>"Pizzas muito gostosas, atendimento maravilhoso."</p>
+        </div>
+
+        <div class="review">
+            <h3>Thais Oliveira</h3>
+            <div class="stars">★★★★★</div>
+            <p>"Ótimo atendimento, ótima pizza e já virei cliente fiel."</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+
+<section class="location">
+    <div class="section-title">
+        <small>VENHA NOS CONHECER</small>
+        <h2>Onde Estamos</h2>
+    </div>
+
+    <p>
+        <strong>Pizzaria Nova Era</strong><br>
+        Estrada Galvão Bueno, 9243<br>
+        São Bernardo do Campo - SP
+    </p>
+
+    <a class="btn"
+       href="https://www.google.com/maps/search/?api=1&query=Estrada+Galvao+Bueno+9243+Sao+Bernardo+do+Campo"
+       target="_blank">
+       VER LOCALIZAÇÃO
+    </a>
+</section>
+
+<!-- CONTATO -->
+
+<section class="contact" id="contato">
+    <h2>Faça seu pedido!</h2>
+
+    <p>
+        Escolha seu sabor e entre em contato com nossa equipe.
+        <br>
+        Será um prazer atender você.
+    </p>
+
+    <a class="btn"
+       href="https://wa.me/5511962479596?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido."
+       target="_blank">
+       FALAR PELO WHATSAPP
+    </a>
+</section>
+
+<!-- RODAPÉ -->
+
+<footer>
+    <h2>PIZZARIA NOVA ERA</h2>
+    <p>TRADIÇÃO, QUALIDADE E SABOR EM CADA FATIA.</p>
+    <p>Estrada Galvão Bueno, 9243 - São Bernardo do Campo/SP</p>
+    <p>WhatsApp: (11) 96247-9596</p>
+    <p>© 2026 Pizzaria Nova Era. Todos os direitos reservados.</p>
+</footer>
+
+<a class="whatsapp"
+   href="https://wa.me/5511962479596?text=Olá!%20Vim%20pelo%20site%20da%20Pizzaria%20Nova%20Era."
+   target="_blank">
+   ☎ WHATSAPP
+</a>
+
+<script>
+function pedir(sabor) {
+    const mensagem =
+        "Olá! Vim pelo site da Pizzaria Nova Era e gostaria de solicitar: " + sabor + ".";
+
+    const url =
+        "https://wa.me/5511962479596?text=" +
+        encodeURIComponent(mensagem);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
